@@ -53,11 +53,14 @@ CANTON_BASE_PREMIUM = {
     "Ticino (TI)": 515,
 }
 
-SUBSIDY_LINKS = {
-    "Swiss Average (Paper Benchmark)": "https://www.bag.admin.ch/bag/en/home/versicherungen/krankenversicherung/krankenversicherung-versicherte-mit-wohnsitz-in-der-schweiz/praemien-kostenbeteiligung/praemienverbilligung.html",
+ SUBSIDY_LINKS = {
+    "Swiss Average (Paper Benchmark)": "https://www.bag.admin.ch",
     "Zurich (ZH)": "https://www.svazurich.ch/ipv",
     "Aargau (AG)": "https://www.sva-ag.ch/ipv",
     "Bern (BE)": "https://www.asv.be.ch/ipv",
     "Basel-Stadt (BS)": "https://www.asb.bs.ch/ipv",
     "Geneva (GE)": "https://www.ge.ch/beneficier-subside-assurance-maladie",
-    "Vaud (VD)": "
+    "Vaud (VD)": "https://www.vd.ch/sante-soins-et-handicap/assurance-maladie/subside-a-lassurance-maladie",
+    "Lucerne (LU)": "https://www.was-luzern.ch/ausgleichskasse/praemienverbilligung",
+    "Ticino (TI)": "https://www4.ti.ch/dss/ias/prestazioni-e-contributi/ripam",
+}
