@@ -128,11 +128,12 @@ def set_persona(p):
     for k, v in p.items():
         st.session_state[k] = v
 
-# --- 4. User Interface ---
 st.title("🇨🇭 FairFranchise – Find the franchise that fits you")
 st.caption("Educational AI prototype. No personal data is stored or logged (Swiss FADP privacy-first design).")
 
-col_p1, col_p2 = st.columns(2)
+st.markdown("**Enter your own details below**, or load a benchmark profile from the paper:")
+
+col_p1, col_p2, col_p3 = st.columns(3)
 with col_p1:
     if st.button("Load Lea (27, healthy)", width="stretch"):
         set_persona({
@@ -147,28 +148,13 @@ with col_p2:
             "chronic": True, "last": 6000, "canton": "Swiss Average (Paper Benchmark)",
             "current": 2500, "savings": 2000
         })
-
-st.divider()
-
-c1, c2 = st.columns(2)
-with c1:
-    age = st.number_input("Age", 18, 64, key="age")
-    height = st.number_input("Height (cm)", 140, 210, key="height")
-    weight = st.number_input("Weight (kg)", 40, 200, key="weight")
-    bmi = weight / (height / 100) ** 2
-    st.caption(f"Calculated BMI: **{bmi:.1f}**")
-with c2:
-    canton = st.selectbox("Canton", list(CANTON_BASE_PREMIUM.keys()), key="canton")
-    current = st.selectbox("Current franchise (CHF)", [300, 500, 1000, 1500, 2000, 2500], key="current")
-    savings = st.number_input("Available savings (CHF)", 0, 100000, step=100, key="savings")
-
-smoker = st.checkbox("Smoker", key="smoker")
-chronic = st.checkbox("Chronic condition", key="chronic")
-last = st.number_input(
-    "Last year's healthcare costs (CHF, from your insurer's statement)",
-    0, 100000, step=100, key="last"
-) if chronic else 0
-
+with col_p3:
+    if st.button("Reset / My Own Details", width="stretch"):
+        set_persona({
+            "age": 30, "height": 170, "weight": 70, "smoker": False,
+            "chronic": False, "last": 0, "canton": "Zurich (ZH)",
+            "current": 2500, "savings": 3000
+        })
 # --- 5. Results ---
 predicted, costs, totals, best, warning = fair_franchise(age, bmi, smoker, savings, canton, current, last)
 
