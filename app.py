@@ -53,7 +53,7 @@ CANTON_BASE_PREMIUM = {
     "Ticino (TI)": 515,
 }
 
- SUBSIDY_LINKS = {
+SUBSIDY_LINKS = {
     "Swiss Average (Paper Benchmark)": "https://www.bag.admin.ch",
     "Zurich (ZH)": "https://www.svazurich.ch/ipv",
     "Aargau (AG)": "https://www.sva-ag.ch/ipv",
