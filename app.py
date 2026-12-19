@@ -1,6 +1,10 @@
 import streamlit as st
 import pandas as pd
-import joblib
+from sklearn.model_selection import train_test_split
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
+from sklearn.pipeline import Pipeline
+from xgboost import XGBRegressor
 
 st.set_page_config(
     page_title="FairFranchise — Swiss AI Navigator",
@@ -8,10 +12,30 @@ st.set_page_config(
     layout="wide"
 )
 
-# --- 1. Load Trained XGBoost Model ---
+# --- 1. Train & Cache Exact XGBoost Pipeline ---
 @st.cache_resource
 def load_model():
-    return joblib.load("fairfranchise_model.joblib")
+    url = "https://raw.githubusercontent.com/krish1407/Medical-Cost-Personal-Datasets/master/insurance.csv"
+    df = pd.read_csv(url)
+    df["charges_chf"] = df["charges"] * 0.35
+
+    features = ["age", "sex", "bmi", "children", "smoker", "region"]
+    X = df[features]
+    y = df["charges_chf"]
+    X_train, _, y_train, _ = train_test_split(X, y, test_size=0.20, random_state=42)
+
+    preprocessor = ColumnTransformer(
+        transformers=[
+            ("num", StandardScaler(), ["age", "bmi", "children"]),
+            ("cat", OneHotEncoder(drop="first", handle_unknown="ignore"), ["sex", "smoker", "region"]),
+        ]
+    )
+    pipe = Pipeline(steps=[
+        ("preprocessor", preprocessor),
+        ("model", XGBRegressor(n_estimators=150, max_depth=4, learning_rate=0.05, random_state=42))
+    ])
+    pipe.fit(X_train, y_train)
+    return pipe
 
 model_pipe = load_model()
 
@@ -169,7 +193,7 @@ if not res["high_tier_risk"]:
         f"in **{res['canton']}**, we recommend a **CHF {res['rec_franchise']:,}** franchise (**CHF {res['rec_premium']:,.0f}/month**).\n\n"
         f"In a worst-case year, your maximum out-of-pocket loss would be **CHF {res['rec_max_loss']:,.0f}** "
         f"(franchise + CHF 700 co-payment cap). Your emergency cash buffer of **CHF {res['savings']:,.0f}** comfortably covers this risk.\n\n"
-        f"*Check cantonal premium subsidies (*Prämienverbilligung*) if eligible:* {res['subsidy_url']}"
+        f"*Check cantonal premium subsidies (Prämienverbilligung) if eligible:* {res['subsidy_url']}"
     )
 else:
     st.warning(
@@ -178,7 +202,7 @@ else:
         f"**Protect Warning:** While a higher franchise (such as CHF 2,500) lowers your monthly bill, a bad year could cost you up to "
         f"**CHF 3,200** out of pocket—exceeding your **CHF {res['savings']:,.0f}** emergency cash buffer. "
         f"At CHF {res['rec_franchise']:,}, your worst-case annual loss is capped at **CHF {res['rec_max_loss']:,.0f}**.\n\n"
-        f"**Financial Support:** Check if you qualify for cantonal premium subsidies (*Prämienverbilligung*) here: {res['subsidy_url']}"
+        f"**Financial Support:** Check if you qualify for cantonal premium subsidies (Prämienverbilligung) here: {res['subsidy_url']}"
     )
 
 st.subheader("All 6 Swiss KVG Franchise Tiers (2027 Benchmark)")
