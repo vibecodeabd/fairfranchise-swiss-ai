@@ -8,7 +8,6 @@ from xgboost import XGBRegressor
 
 st.set_page_config(
     page_title="FairFranchise — Swiss AI Navigator",
-    page_icon="🇨🇭",
     layout="wide"
 )
 
