@@ -65,7 +65,6 @@ SUBSIDY_LINKS = {
     "Ticino (TI)": "https://www4.ti.ch/dss/ias/prestazioni-e-contributi/ripam",
 }
 
-
 DISCOUNT = {f: 0.7 * (f - 300) for f in [300, 500, 1000, 1500, 2000, 2500]}
 
 def swiss_factor(age):
@@ -116,6 +115,7 @@ def explain(costs, totals, best, current, savings):
 
 # --- 3. Persona Presets (Matches Table 2 in Report) ---
 defaults = {
+    "name": "Marco",
     "age": 55, "height": 175, "weight": 95, "smoker": False,
     "chronic": True, "last": 6000, "canton": "Swiss Average (Paper Benchmark)",
     "current": 2500, "savings": 2000
@@ -128,6 +128,25 @@ def set_persona(p):
     for k, v in p.items():
         st.session_state[k] = v
 
+LEA_PROFILE = {
+    "name": "Lea", "age": 27, "height": 170, "weight": 64, "smoker": False,
+    "chronic": False, "last": 0, "canton": "Swiss Average (Paper Benchmark)",
+    "current": 2500, "savings": 8000
+}
+
+MARCO_PROFILE = {
+    "name": "Marco", "age": 55, "height": 175, "weight": 95, "smoker": False,
+    "chronic": True, "last": 6000, "canton": "Swiss Average (Paper Benchmark)",
+    "current": 2500, "savings": 2000
+}
+
+CUSTOM_PROFILE = {
+    "name": "", "age": 30, "height": 170, "weight": 70, "smoker": False,
+    "chronic": False, "last": 0, "canton": "Zurich (ZH)",
+    "current": 2500, "savings": 3000
+}
+
+# --- 4. User Interface ---
 st.title("🇨🇭 FairFranchise – Find the franchise that fits you")
 st.caption("Educational AI prototype. No personal data is stored or logged (Swiss FADP privacy-first design).")
 
@@ -135,26 +154,35 @@ st.markdown("**Enter your own details below**, or load a benchmark profile from 
 
 col_p1, col_p2, col_p3 = st.columns(3)
 with col_p1:
-    if st.button("Load Lea (27, healthy)", width="stretch"):
-        set_persona({
-            "age": 27, "height": 170, "weight": 64, "smoker": False,
-            "chronic": False, "last": 0, "canton": "Swiss Average (Paper Benchmark)",
-            "current": 2500, "savings": 8000
-        })
+    st.button("Load Lea (27, healthy)", width="stretch", on_click=set_persona, args=(LEA_PROFILE,))
 with col_p2:
-    if st.button("Load Marco (55, diabetic)", width="stretch"):
-        set_persona({
-            "age": 55, "height": 175, "weight": 95, "smoker": False,
-            "chronic": True, "last": 6000, "canton": "Swiss Average (Paper Benchmark)",
-            "current": 2500, "savings": 2000
-        })
+    st.button("Load Marco (55, diabetic)", width="stretch", on_click=set_persona, args=(MARCO_PROFILE,))
 with col_p3:
-    if st.button("Reset / My Own Details", width="stretch"):
-        set_persona({
-            "age": 30, "height": 170, "weight": 70, "smoker": False,
-            "chronic": False, "last": 0, "canton": "Zurich (ZH)",
-            "current": 2500, "savings": 3000
-        })
+    st.button("Reset / My Own Details", width="stretch", on_click=set_persona, args=(CUSTOM_PROFILE,))
+
+st.divider()
+
+name = st.text_input("Your Name (optional, never stored)", placeholder="Enter your name...", key="name")
+
+c1, c2 = st.columns(2)
+with c1:
+    age = st.number_input("Age", 18, 64, key="age")
+    height = st.number_input("Height (cm)", 140, 210, key="height")
+    weight = st.number_input("Weight (kg)", 40, 200, key="weight")
+    bmi = weight / (height / 100) ** 2
+    st.caption(f"Calculated BMI: **{bmi:.1f}**")
+with c2:
+    canton = st.selectbox("Canton", list(CANTON_BASE_PREMIUM.keys()), key="canton")
+    current = st.selectbox("Current franchise (CHF)", [300, 500, 1000, 1500, 2000, 2500], key="current")
+    savings = st.number_input("Available savings (CHF)", 0, 100000, step=100, key="savings")
+
+smoker = st.checkbox("Smoker", key="smoker")
+chronic = st.checkbox("Chronic condition", key="chronic")
+last = st.number_input(
+    "Last year's healthcare costs (CHF, from your insurer's statement)",
+    0, 100000, step=100, key="last"
+) if chronic else 0
+
 # --- 5. Results ---
 predicted, costs, totals, best, warning = fair_franchise(age, bmi, smoker, savings, canton, current, last)
 
@@ -173,7 +201,8 @@ if warning:
 
 st.success(f"**Recommended:** CHF {best:,} franchise (max. bad-year own cost: CHF {best + 700:,})")
 
-st.subheader("What this means for you")
+display_name = name.strip() if name.strip() else "you"
+st.subheader(f"What this means for {display_name}")
 st.write(explain(costs, totals, best, current, savings))
 
 st.subheader("Total Yearly Cost by Franchise Level")
