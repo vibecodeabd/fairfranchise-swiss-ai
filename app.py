@@ -8,7 +8,16 @@ st.set_page_config(
     page_icon="🇨🇭",
     layout="centered"
 )
-
+st.markdown(
+    """
+    <style>
+        .block-container {
+            padding-top: 1.5rem;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True
+)
 # --- 1. Train & Cache the Exact Depth-3 Decision Tree ---
 @st.cache_resource
 def load_data_and_model():
