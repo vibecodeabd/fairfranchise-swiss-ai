@@ -5,7 +5,7 @@ from sklearn.tree import DecisionTreeRegressor
 from translations import CANTON_LABELS, T
 
 st.set_page_config(page_title="FairFranchise – Swiss AI Navigator", page_icon="🇨🇭", layout="centered")
-st.markdown("<style>.block-container { padding-top: 1.5rem; }</style>", unsafe_allow_html=True)
+st.markdown("<style>.block-container { padding-top: 2rem; }</style>", unsafe_allow_html=True)
 
 # --- 1. Train & Cache the Depth-3 Decision Tree ---
 @st.cache_resource
