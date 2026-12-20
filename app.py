@@ -1,5 +1,8 @@
-import os; st.write("Files in folder:", os.listdir(os.path.dirname(os.path.abspath(__file__))))
+import os
 import streamlit as st
+
+st.write("Files in folder:", os.listdir(os.path.dirname(os.path.abspath(__file__))))
+
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeRegressor
