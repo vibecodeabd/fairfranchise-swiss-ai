@@ -84,10 +84,7 @@ def set_persona(p):
 lang = st.radio("Language", ["EN", "DE", "FR", "IT"], horizontal=True, label_visibility="collapsed")
 txt = T[lang]
 
-st.title(txt["title"])
-st.markdown(f"#### {txt['subtitle']}")
-st.caption(txt["privacy"])
-st.markdown(txt["intro"])
+
 
 col_p1, col_p2, col_p3 = st.columns(3)
 with col_p1: st.button(txt["btn_lea"], width="stretch", on_click=set_persona, args=(LEA_PROFILE,))
