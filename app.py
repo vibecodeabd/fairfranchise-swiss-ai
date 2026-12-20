@@ -4,9 +4,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeRegressor
 from translations import CANTON_LABELS, T
 
-st.set_page_config(page_title="FairFranchise – Swiss AI Navigator", page_icon="🇨🇭", layout="centered")
-st.markdown("<style>.block-container { padding-top: 2rem; }</style>", unsafe_allow_html=True)
-
+swiss_flag = '<svg width="36" height="36" viewBox="0 0 32 32" style="vertical-align: -5px; margin-right: 10px;"><rect width="32" height="32" rx="4" fill="#D52B1E"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#FFF"/></svg>'
+st.markdown(f"<h1 style='margin-bottom:0;'>{swiss_flag}FairFranchise</h1>", unsafe_allow_html=True)
 # --- 1. Train & Cache the Depth-3 Decision Tree ---
 @st.cache_resource
 def load_data_and_model():
