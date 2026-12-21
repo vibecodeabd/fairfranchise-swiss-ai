@@ -50,7 +50,7 @@ def cost_group_key(age, bmi, smoker):
         if age <= 42: return "ns_42"
         if age <= 53: return "ns_53"
         return "ns_54"
-    if bmi < 30:
+    if bmi <= 29.97:
         return "s_l30_44" if age <= 44 else "s_l30_45"
     return "s_g30_42" if age <= 42 else "s_g30_43"
 
