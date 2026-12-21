@@ -26,15 +26,15 @@ SWISS_BY_AGE = {
 }
 CANTON_BASE_PREMIUM = {"CH_AVG": 412, "ZH": 455, "AG": 425, "BE": 465, "BS": 525, "GE": 550, "VD": 510, "LU": 410, "TI": 515}
 SUBSIDY_LINKS = {
-    "CH_AVG": "https://www.bag.admin.ch",
-    "ZH": "https://www.svazurich.ch/ipv",
-    "AG": "https://www.sva-ag.ch/ipv",
-    "BE": "https://www.asv.be.ch/ipv",
+    "CH_AVG": "https://www.priminfo.admin.ch/de/versicherungen/verbilligung",
+    "ZH": "https://svazurich.ch/ipv",
+    "AG": "https://www.sva-ag.ch/pv",
+    "BE": "https://www.asv.dij.be.ch/de/start/themen/pv.html",
     "BS": "https://www.asb.bs.ch/ipv",
-    "GE": "https://www.ge.ch/beneficier-subside-assurance-maladie",
+    "GE": "https://www.ge.ch",
     "VD": "https://www.vd.ch/sante-soins-et-handicap/assurance-maladie/subside-a-lassurance-maladie",
-    "LU": "https://www.was-luzern.ch/ausgleichskasse/praemienverbilligung",
-    "TI": "https://www4.ti.ch/dss/ias/prestazioni-e-contributi/ripam",
+    "LU": "https://www.was-luzern.ch/ak",
+    "TI": "https://www.ti.ch/",
 }
 DISCOUNT = {f: 0.7 * (f - 300) for f in [300, 500, 1000, 1500, 2000, 2500]}
 
