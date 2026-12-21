@@ -63,8 +63,8 @@ def fair_franchise(age, bmi, smoker, savings, canton_code, current=2500, last_ye
     costs = max(predicted, last_year_costs)
     totals = {f: round(base_annual_prem - DISCOUNT[f] + own_share(costs, f)) for f in DISCOUNT}
     warning = (current + 700) > savings
-    affordable = [f for f in DISCOUNT if f + 700 <= savings] or [300]
-    best = min(affordable, key=totals.get)
+    affordable = [f for f in DISCOUNT if f + 700 <= savings]
+    best = min(affordable, key=totals.get) if affordable else 300
     return round(predicted), round(costs), totals, best, warning
 
 # --- 3. Session State & Persona Presets ---
@@ -122,7 +122,10 @@ if warning:
     sub_msg = txt["subsidy"].format(canton=CANTON_LABELS[lang][canton])
     st.error(f"{warn_msg}\n\n[{sub_msg}]({SUBSIDY_LINKS[canton]})")
 
-st.success(txt["rec"].format(best=best, max_best=best + 700))
+if best + 700 <= savings:
+    st.success(txt["rec"].format(best=best, max_best=best + 700))
+else:
+    st.error(txt["none_covered"].format(best=best, max_best=best + 700, savings=savings))
 
 display_name = name.strip() if name.strip() else txt["you"]
 st.subheader(txt["means_for"].format(name=display_name))
